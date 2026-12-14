@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Course · Интерактивная база знаний</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#hero" class="brand">
+      <div class="brand-mark">F</div>
+      <div class="brand-text">
+        <b>FRONTEND COURSE</b>
+        <span>Учебный портал · База знаний</span>
+      </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Открыть меню">
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#lectures">Лекции</a>
+      <a href="#progress">Мой прогресс</a>
+      <a href="#portfolio">Работы</a>
+      <a href="#quiz" class="nav-cta">Пройти тест</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Изучайте веб-разработку <span class="grad-text">на практике</span></h1>
+          <p class="lead">
+            Полный курс от основ HTML до работы с API и Git. Скачивайте конспекты и отслеживайте свой прогресс в реальном времени.
+          </p>
+          <div class="hero-actions">
+            <a href="#lectures" class="btn btn-primary">Начать обучение ↓</a>
+            <a href="#quiz" class="btn btn-ghost">Проверить знания</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>8</b><span>лекций</span></div>
+            <div class="stat"><b>5</b><span>вопросов</span></div>
+            <div class="stat"><b id="heroPct">0%</b><span>ваш прогресс</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-card">
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span class="dot r"></span>
+                <span class="dot a"></span>
+                <span class="dot g"></span>
+                <span class="terminal-title">course.js</span>
+              </div>
+              <div class="terminal-body">
+                <div class="tline"><span class="tc">// Ваш путь в разработке</span></div>
+                <div class="tline"><span class="tk">const</span> <span class="tf">journey</span> = {</div>
+                <div class="tline">&nbsp;&nbsp;start: <span class="ts">'HTML/CSS'</span>,</div>
+                <div class="tline">&nbsp;&nbsp;middle: <span class="ts">'JavaScript'</span>,</div>
+                <div class="tline">&nbsp;&nbsp;advanced: <span class="ts">'React / Vue'</span>,</div>
+                <div class="tline">&nbsp;&nbsp;goal: <span class="ts">'Junior Developer'</span></div>
+                <div class="tline">}; <span class="cursor"></span></div>
+              </div>
+            </div>
+            <div class="hero-note">
+              <b>Совет:</b>
+              <span>после просмотра лекции ставьте галочку «Прочитано», чтобы не потерять место, где вы остановились.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СОСТОЯНИЕ И ПРОГРЕСС (%) -->
+    <section id="progress" class="reveal" style="padding-bottom: 20px;">
+      <div class="wrap">
+        <div class="card state-card">
+          <div class="state-top">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 6px;">Статистика обучения</div>
+              <h3>Изучено: <span id="readCount">0</span> из <span id="totalCount">8</span> лекций</h3>
+              <p style="color: var(--muted); font-size: .88rem; margin-top: 4px;">Данные сохраняются локально в вашем браузере.</p>
+            </div>
+            <div class="state-right">
+              <div class="state-pct" id="statePct">0%</div>
+              <button type="button" class="mini-btn" id="resetProgress">Сбросить</button>
+            </div>
+          </div>
+          <div class="state-bar">
+            <i id="stateBarFill"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЛЕКЦИИ-АККОРДЕОН -->
+    <section id="lectures" class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Учебная программа</div>
+          <h2>Лекции и материалы</h2>
+          <p class="lead">Выберите нужную лекцию, чтобы прочитать краткие тезисы и открыть полный конспект.</p>
+        </div>
+
+        <div class="accordion-list" id="accordionList"></div>
+      </div>
+    </section>
+
+    <!-- ПОРТФОЛИО -->
+    <section id="portfolio" class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Практические работы</div>
+          <h2>Что вы сможете создать</h2>
+          <p class="lead">Реальные проекты, которые можно добавить в свое портфолио после прохождения курса.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card hoverable">
+            <span class="badge cyan">Верстка</span>
+            <h3 style="margin-top: 12px;">Адаптивный Landing Page</h3>
+            <p style="color:var(--muted); font-size:.9rem; margin: 10px 0 16px;">
+              Сайт-визитка, который идеально выглядит на смартфонах, планшетах и десктопах. Семантическая верстка и доступность.
+            </p>
+            <div class="skill-tags" style="margin:0;">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS Grid</span>
+              <span class="tag">Адаптивность</span>
+            </div>
+          </article>
+
+          <article class="card hoverable">
+            <span class="badge mag">JavaScript</span>
+            <h3 style="margin-top: 12px;">Интерактивный To-Do List</h3>
+            <p style="color:var(--muted); font-size:.9rem; margin: 10px 0 16px;">
+              Приложение для управления задачами с сохранением данных в localStorage, фильтрацией и возможностью удаления.
+            </p>
+            <div class="skill-tags" style="margin:0;">
+              <span class="tag">Vanilla JS</span>
+              <span class="tag">DOM API</span>
+              <span class="tag">LocalStorage</span>
+            </div>
+          </article>
+
+          <article class="card hoverable">
+            <span class="badge lime">API</span>
+            <h3 style="margin-top: 12px;">Погодное приложение</h3>
+            <p style="color:var(--muted); font-size:.9rem; margin: 10px 0 16px;">
+              Получение данных с открытого API, обработка загрузки, ошибок и красивый вывод текущей погоды в вашем городе.
+            </p>
+            <div class="skill-tags" style="margin:0;">
+              <span class="tag">Fetch API</span>
+              <span class="tag">Async/Await</span>
+              <span class="tag">JSON</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИТОГОВЫЙ ТЕСТ -->
+    <section id="quiz" class="reveal">
+      <div class="wrap">
+        <div class="section-head" style="text-align: center;">
+          <div class="eyebrow">Экзамен</div>
+          <h2>Проверьте свои знания</h2>
+          <p class="lead" style="margin: 0 auto;">Небольшой тест по материалам курса. Ответьте на вопросы и узнайте свой результат.</p>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-top">
+            <span class="quiz-count" id="quizCount">Вопрос 1 / 5</span>
+            <div class="quiz-progress"><i id="quizBar"></i></div>
+            <span class="quiz-count" id="quizScore">Верно: 0</span>
+          </div>
+
+          <div class="card quiz-card" id="quizCard"></div>
+
+          <div class="quiz-actions">
+            <button type="button" class="btn btn-ghost" id="quizRestart">Начать заново</button>
+            <button type="button" class="btn btn-primary" id="quizNext" disabled>Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <b>FRONTEND COURSE</b>
+        <p style="margin-top: 6px;">Учебный проект. Создан для демонстрации навыков верстки и работы с DOM.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Наверх</a>
+        <a href="#progress">Прогресс</a>
+        <a href="#lectures">Лекции</a>
+        <a href="#quiz">Тест</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ЛЕКЦИИ -->
+  <div class="modal-overlay" id="lectureModal">
+    <div class="modal-content">
+      <div class="modal-head">
+        <div>
+          <span class="modal-date" id="modalDate"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
